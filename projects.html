@@ -1,1 +1,53 @@
-My Projects
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ed">
+<meta name="description" content="Persona AI Studio — a multi-agent system with memory that lets users create and chat with AI personas that stay in character. Built with Gemini, FastAPI, Streamlit and TiDB.">
+<title>Projects — Deepa Chandavarada</title>
+<style>
+:root{--paper:#f5f3ed;--ink:#20251f;--muted:#62675e;--line:#c9cec1;--sage:#dce7d6;--sage2:#a8bea0;--pink:#f0d9d5;--yellow:#f0e8bd;--white:#fffefa;--serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#536c4e}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.skip{position:absolute;left:-9999px;top:1rem;background:white;padding:.7rem;z-index:10}.skip:focus{left:1rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);gap:20px}.brand{font-weight:750;letter-spacing:-.04em;font-size:1.05rem;text-decoration:none}.nav{display:flex;gap:24px;flex-wrap:wrap;font-size:.88rem}.nav a{text-decoration:none;color:var(--muted)}.nav a[aria-current="page"]{color:var(--ink);font-weight:650}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:750;color:var(--muted)}
+section{padding:60px 0 82px}.section-head{display:grid;grid-template-columns:.35fr 1fr;gap:35px;margin-bottom:38px;align-items:start}.section-no{font-family:var(--serif);font-size:1.5rem;color:#798071;line-height:1;padding-top:.2rem}h2{font-size:clamp(calc(2.1rem - 2pt),calc(4.5vw - 2pt),calc(4rem - 2pt));line-height:1;letter-spacing:-.065em;font-weight:400;margin:0 0 18px}.intro-copy{font-size:1.12rem;max-width:760px;color:#454c42}
+.project{display:grid;grid-template-columns:.35fr 1fr;gap:35px;padding-top:34px;border-top:1px solid var(--line)}.project-meta{color:var(--muted);font-size:.88rem}.project-meta strong{display:block;color:var(--ink);font-size:1rem;margin-bottom:5px}
+.project h3{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.05em;line-height:1.05;margin:0 0 14px;font-weight:500}.lead{font-size:1.15rem;color:#41483e;max-width:720px;margin:0 0 22px}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:.88rem;font-weight:650;transition:.2s}.btn.primary{background:var(--ink);color:var(--white)}.btn:hover{transform:translateY(-2px)}
+.video{position:relative;aspect-ratio:16/9;background:var(--sage);margin:0 0 36px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.block{margin:0 0 34px}.block h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 12px;font-weight:750}.block p{margin:0 0 12px;color:#41483e;max-width:720px}
+.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.agent{padding:22px;background:var(--sage)}.agent:nth-child(2){background:var(--pink)}.agent:nth-child(3){background:var(--yellow)}.agent strong{display:block;font-size:1rem;margin-bottom:6px}.agent span{font-size:.9rem;color:#4e554b}
+.pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:.83rem;background:rgba(255,254,250,.45)}
+.challenges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.challenge{padding:22px;background:var(--white);border-top:3px solid var(--sage2)}.challenge:nth-child(2){border-color:#d6a9a1}.challenge:nth-child(3){border-color:#d6c879}.challenge h5{font-size:1rem;margin:0 0 8px;letter-spacing:-.02em}.challenge p{font-size:.9rem;color:var(--muted);margin:0 0 8px}
+ul{padding-left:1.15rem;margin:10px 0 0}li{padding:3px 0;color:#41483e}
+footer{padding:25px 0 38px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+@media(max-width:760px){.wrap{width:min(100% - 32px,600px)}.topbar{align-items:flex-start;flex-direction:column}.nav{gap:14px}.section-head,.project{grid-template-columns:1fr;gap:12px}section{padding:40px 0 58px}.agents,.challenges{grid-template-columns:1fr}}
+@media(max-width:390px){.nav{font-size:.82rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+.users{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.user{padding:20px;background:var(--white);border-top:3px solid var(--sage2)}.user:nth-child(2){border-color:#d6a9a1}.user:nth-child(3){border-color:#d6c879}.user strong{display:block;font-size:.98rem;margin-bottom:6px;letter-spacing:-.02em}.user span{font-size:.88rem;color:var(--muted)}
+.arch{overflow-x:auto;margin-top:16px;background:var(--white);padding:18px}.arch svg{display:block;width:100%;min-width:720px;height:auto}.arch .bx{fill:var(--sage);stroke:var(--ink);stroke-width:1.2}.arch .bx2{fill:var(--pink);stroke:var(--ink);stroke-width:1.2}.arch .bx3{fill:var(--yellow);stroke:var(--ink);stroke-width:1.2}.arch .bxw{fill:var(--white);stroke:var(--ink);stroke-width:1.2}.arch .grp{fill:none;stroke:var(--sage2);stroke-width:1.5;stroke-dasharray:6 5}.arch .ln{stroke:var(--ink);stroke-width:1.4;fill:none}.arch text{font-family:var(--sans);fill:var(--ink)}.arch .t{font-size:15px;font-weight:650}.arch .s{font-size:12px;fill:var(--muted)}.arch .l{font-size:12px;fill:var(--muted);font-style:italic}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.mcard{padding:22px;background:var(--sage)}.mcard:nth-child(2){background:var(--pink)}.mcard:nth-child(3){background:var(--yellow)}.mcard h5{font-size:1rem;margin:0 0 10px;letter-spacing:-.02em}.mcard ul{margin:0}.mcard li{font-size:.9rem;color:#41483e}.mcard p{font-size:.88rem;color:#4e554b;margin:10px 0 0}
+@media(max-width:760px){.users,.mgrid{grid-template-columns:1fr}}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;border-top:1px solid var(--line);padding-top:34px}
+.proj-card{display:block;background:var(--white);text-decoration:none;color:inherit;border-top:3px solid var(--sage2);transition:.2s}.proj-card:hover{transform:translateY(-3px);color:inherit}
+.proj-thumb{aspect-ratio:16/9;background:var(--sage);position:relative;overflow:hidden}.proj-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proj-body{padding:20px 22px 24px}.proj-body h3{font-size:1.3rem;letter-spacing:-.03em;margin:8px 0;font-weight:500}.proj-body p{font-size:.92rem;color:var(--muted);margin:0 0 14px}.proj-body .more{font-size:.88rem;font-weight:650}
+@media(max-width:760px){.proj-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap topbar"><a class="brand" href="deepa_chandavarada_portfolio.html">DEEPA CHANDAVARADA</a><nav class="nav" aria-label="Main navigation"><a href="deepa_chandavarada_portfolio.html#about">About me</a><a href="deepa_chandavarada_portfolio.html#expertise">Expertise</a><a href="projects.html" aria-current="page">Projects</a><a href="articles.html">Articles</a><a href="Deepa_Chandavarada_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="deepa_chandavarada_portfolio.html#contact">Contact</a></nav></header>
+<main id="main">
+<section id="projects"><div class="wrap">
+<div class="section-head"><div class="section-no">Projects</div><div><h2>Things I’ve built.</h2><p class="intro-copy">Hands-on work where I explore AI, agents and product ideas end to end. Select a project to read the full case study.</p></div></div>
+
+<div class="proj-grid">
+<a class="proj-card" href="persona-ai-studio.html"><div class="proj-thumb"><img src="https://i.ytimg.com/vi/sKOewP5szKs/hqdefault.jpg" alt="" onerror="this.remove()"></div><div class="proj-body"><div class="kicker">Project · Dec 2025</div><h3>Persona AI Studio</h3><p>Create AI personas and chat with them. A multi-agent system with memory keeps each persona in character, even in long conversations.</p><span class="more">Read the case study →</span></div></a>
+</div>
+
+</div></section>
+</main>
+<footer class="wrap"><span>© <span id="year">2026</span> Deepa Chandavarada</span><a href="deepa_chandavarada_portfolio.html">← Back to home</a></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>

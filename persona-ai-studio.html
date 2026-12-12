@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ed">
+<meta name="description" content="Persona AI Studio: a multi-agent system with memory that lets users create and chat with AI personas that stay in character. Built with Gemini, FastAPI, Streamlit and TiDB.">
+<title>Persona AI Studio — Deepa Chandavarada</title>
+<style>
+:root{--paper:#f5f3ed;--ink:#20251f;--muted:#62675e;--line:#c9cec1;--sage:#dce7d6;--sage2:#a8bea0;--pink:#f0d9d5;--yellow:#f0e8bd;--white:#fffefa;--serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#536c4e}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.skip{position:absolute;left:-9999px;top:1rem;background:white;padding:.7rem;z-index:10}.skip:focus{left:1rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);gap:20px}.brand{font-weight:750;letter-spacing:-.04em;font-size:1.05rem;text-decoration:none}.nav{display:flex;gap:24px;flex-wrap:wrap;font-size:.88rem}.nav a{text-decoration:none;color:var(--muted)}.nav a[aria-current="page"]{color:var(--ink);font-weight:650}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:750;color:var(--muted)}
+section{padding:60px 0 82px}.section-head{display:grid;grid-template-columns:.35fr 1fr;gap:35px;margin-bottom:38px;align-items:start}.section-no{font-family:var(--serif);font-size:1.5rem;color:#798071;line-height:1;padding-top:.2rem}h2{font-size:clamp(calc(2.1rem - 2pt),calc(4.5vw - 2pt),calc(4rem - 2pt));line-height:1;letter-spacing:-.065em;font-weight:400;margin:0 0 18px}.intro-copy{font-size:1.12rem;max-width:760px;color:#454c42}
+.project{display:grid;grid-template-columns:.35fr 1fr;gap:35px;padding-top:34px;border-top:1px solid var(--line)}.project-meta{color:var(--muted);font-size:.88rem}.project-meta strong{display:block;color:var(--ink);font-size:1rem;margin-bottom:5px}
+.project h3{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.05em;line-height:1.05;margin:0 0 14px;font-weight:500}.lead{font-size:1.15rem;color:#41483e;max-width:720px;margin:0 0 22px}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:.88rem;font-weight:650;transition:.2s}.btn.primary{background:var(--ink);color:var(--white)}.btn:hover{transform:translateY(-2px)}
+.video{position:relative;aspect-ratio:16/9;background:var(--sage);margin:0 0 36px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.block{margin:0 0 34px}.block h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 12px;font-weight:750}.block p{margin:0 0 12px;color:#41483e;max-width:720px}
+.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.agent{padding:22px;background:var(--sage)}.agent:nth-child(2){background:var(--pink)}.agent:nth-child(3){background:var(--yellow)}.agent strong{display:block;font-size:1rem;margin-bottom:6px}.agent span{font-size:.9rem;color:#4e554b}
+.pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:.83rem;background:rgba(255,254,250,.45)}
+.challenges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.challenge{padding:22px;background:var(--white);border-top:3px solid var(--sage2)}.challenge:nth-child(2){border-color:#d6a9a1}.challenge:nth-child(3){border-color:#d6c879}.challenge h5{font-size:1rem;margin:0 0 8px;letter-spacing:-.02em}.challenge p{font-size:.9rem;color:var(--muted);margin:0 0 8px}
+ul{padding-left:1.15rem;margin:10px 0 0}li{padding:3px 0;color:#41483e}
+footer{padding:25px 0 38px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+@media(max-width:760px){.wrap{width:min(100% - 32px,600px)}.topbar{align-items:flex-start;flex-direction:column}.nav{gap:14px}.section-head,.project{grid-template-columns:1fr;gap:12px}section{padding:40px 0 58px}.agents,.challenges{grid-template-columns:1fr}}
+@media(max-width:390px){.nav{font-size:.82rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+.users{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.user{padding:20px;background:var(--white);border-top:3px solid var(--sage2)}.user:nth-child(2){border-color:#d6a9a1}.user:nth-child(3){border-color:#d6c879}.user strong{display:block;font-size:.98rem;margin-bottom:6px;letter-spacing:-.02em}.user span{font-size:.88rem;color:var(--muted)}
+.arch{overflow-x:auto;margin-top:16px;background:var(--white);padding:18px}.arch svg{display:block;width:100%;min-width:720px;height:auto}.arch .bx{fill:var(--sage);stroke:var(--ink);stroke-width:1.2}.arch .bx2{fill:var(--pink);stroke:var(--ink);stroke-width:1.2}.arch .bx3{fill:var(--yellow);stroke:var(--ink);stroke-width:1.2}.arch .bxw{fill:var(--white);stroke:var(--ink);stroke-width:1.2}.arch .grp{fill:none;stroke:var(--sage2);stroke-width:1.5;stroke-dasharray:6 5}.arch .ln{stroke:var(--ink);stroke-width:1.4;fill:none}.arch text{font-family:var(--sans);fill:var(--ink)}.arch .t{font-size:15px;font-weight:650}.arch .s{font-size:12px;fill:var(--muted)}.arch .l{font-size:12px;fill:var(--muted);font-style:italic}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.mcard{padding:22px;background:var(--sage)}.mcard:nth-child(2){background:var(--pink)}.mcard:nth-child(3){background:var(--yellow)}.mcard h5{font-size:1rem;margin:0 0 10px;letter-spacing:-.02em}.mcard ul{margin:0}.mcard li{font-size:.9rem;color:#41483e}.mcard p{font-size:.88rem;color:#4e554b;margin:10px 0 0}
+@media(max-width:760px){.users,.mgrid{grid-template-columns:1fr}}
+.crumb{margin:0 0 28px;font-size:.9rem;font-weight:650}.crumb a{text-decoration:none;color:var(--muted)}.crumb a:hover{color:var(--ink)}
+.challenges{grid-template-columns:repeat(2,1fr)!important}
+.video-thumb{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:var(--sage);display:block;overflow:hidden}.video-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}.video-thumb:hover img{transform:scale(1.03)}
+.video-thumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;padding-left:4px;transition:.2s}.video-thumb:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.video-label{position:absolute;left:16px;bottom:14px;background:rgba(245,243,237,.92);padding:6px 12px;border-radius:99px;font-size:.8rem;font-weight:650;font-family:var(--sans);color:var(--ink)}
+.video-thumb:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){.challenges{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap topbar"><a class="brand" href="deepa_chandavarada_portfolio.html">DEEPA CHANDAVARADA</a><nav class="nav" aria-label="Main navigation"><a href="deepa_chandavarada_portfolio.html#about">About me</a><a href="deepa_chandavarada_portfolio.html#expertise">Expertise</a><a href="projects.html" aria-current="page">Projects</a><a href="articles.html">Articles</a><a href="Deepa_Chandavarada_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="deepa_chandavarada_portfolio.html#contact">Contact</a></nav></header>
+<main id="main">
+<section id="projects"><div class="wrap">
+<p class="crumb"><a href="projects.html">← All projects</a></p>
+
+<article class="project" id="persona-ai-studio">
+<div class="project-meta"><strong>Dec 2025</strong>Capstone project · Agents Intensive with Google (Kaggle) · Concierge Agents track</div>
+<div>
+<div class="kicker">Project</div>
+<h3>Persona AI Studio</h3>
+<p class="lead">A web app where you create AI personas and chat with them. A multi-agent system with memory keeps each persona in character, even in long conversations.</p>
+<div class="btn-row">
+<a class="btn primary" href="https://github.com/Team-Persona-Studio/google-kaggle-capstone" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div>
+<div class="video"><button class="video-thumb" type="button" data-yt="sKOewP5szKs" aria-label="Play the Persona AI Studio demo video"><img src="https://i.ytimg.com/vi/sKOewP5szKs/hqdefault.jpg" alt="" onerror="this.remove()"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-label">Watch the demo</span></button></div>
+
+<div class="block"><h4>The problem</h4>
+<p>Modern AI chatbots are powerful, but they struggle to stay in a specific character over a long conversation. That limits what they can do in education, entertainment, productivity and research.</p>
+<p>Persona AI Studio lets people create, store, refine and talk to AI personas that stay consistent.</p></div>
+
+<div class="block"><h4>Who it’s for</h4>
+<p>Anyone who needs a conversation partner that stays in character, across the areas where this matters most.</p>
+<div class="users">
+<div class="user"><strong>Learners and educators</strong><span>Practise a topic or language with a consistent tutor or historical figure.</span></div>
+<div class="user"><strong>Storytellers and gamers</strong><span>Keep characters believable across long, evolving story sessions.</span></div>
+<div class="user"><strong>Professionals</strong><span>Rehearse interviews, negotiations and coaching conversations with a steady role-play partner.</span></div>
+<div class="user"><strong>Researchers</strong><span>Explore ideas and perspectives with a persona that doesn’t drift.</span></div>
+</div></div>
+
+<div class="block"><h4>Why agents</h4>
+<p>One prompt can’t handle long-term memory, personality control and hallucination prevention all at once. So we split the work into a sequential pipeline of three agents, each with one focused job.</p>
+<div class="agents">
+<div class="agent"><strong>Context Manager</strong><span>Summarises the latest messages into a compact context, so the model keeps track of what’s happening.</span></div>
+<div class="agent"><strong>Character Agent</strong><span>Writes the persona’s reply in the right tone, behaviour and personality.</span></div>
+<div class="agent"><strong>Moderator</strong><span>Polishes the reply, removes hallucinations and keeps it safe and consistent.</span></div>
+</div>
+<p style="margin-top:16px">All three agents run on Google Gemini 2.0 Flash through Google’s Generative AI SDK, which keeps responses fast and cost-effective.</p></div>
+
+<div class="block"><h4>Architecture</h4>
+<p>The browser talks to a Streamlit frontend, which calls a FastAPI backend. The backend stores users, personas and chat history in TiDB, and runs each message through the three-agent pipeline, with every agent calling Gemini 2.0 Flash.</p>
+<div class="arch"><svg viewBox="0 0 920 430" role="img" aria-labelledby="arch-t"><title id="arch-t">Persona AI Studio architecture: user, Streamlit frontend, FastAPI backend with TiDB database, a three-agent pipeline and Gemini 2.0 Flash</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" style="fill:var(--ink)"/></marker></defs>
+<rect class="bxw" x="20" y="40" width="150" height="70" rx="6"/><text class="t" x="95" y="71" text-anchor="middle">User</text><text class="s" x="95" y="91" text-anchor="middle">Web browser</text>
+<rect class="bx" x="250" y="40" width="190" height="70" rx="6"/><text class="t" x="345" y="71" text-anchor="middle">Streamlit frontend</text><text class="s" x="345" y="91" text-anchor="middle">Hugging Face Space</text>
+<rect class="bx2" x="520" y="40" width="190" height="70" rx="6"/><text class="t" x="615" y="71" text-anchor="middle">FastAPI backend</text><text class="s" x="615" y="91" text-anchor="middle">Hugging Face Space</text>
+<rect class="bx3" x="760" y="40" width="140" height="70" rx="6"/><text class="t" x="830" y="68" text-anchor="middle">TiDB Cloud</text><text class="s" x="830" y="86" text-anchor="middle">users · personas</text><text class="s" x="830" y="101" text-anchor="middle">chat messages</text>
+<path class="ln" d="M170 75H248" marker-end="url(#ah)"/><path class="ln" d="M440 75H518" marker-end="url(#ah)"/><path class="ln" d="M710 75H758" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<path class="ln" d="M615 110V168" marker-end="url(#ah)"/><text class="l" x="627" y="146">each chat message</text>
+<rect class="grp" x="250" y="170" width="650" height="130" rx="8"/><text class="s" x="270" y="196">Sequential multi-agent pipeline</text>
+<rect class="bx" x="270" y="214" width="170" height="68" rx="6"/><text class="t" x="355" y="243" text-anchor="middle">Context Manager</text><text class="s" x="355" y="263" text-anchor="middle">Summarises context</text>
+<rect class="bx2" x="490" y="214" width="170" height="68" rx="6"/><text class="t" x="575" y="243" text-anchor="middle">Character Agent</text><text class="s" x="575" y="263" text-anchor="middle">Writes the reply</text>
+<rect class="bx3" x="710" y="214" width="170" height="68" rx="6"/><text class="t" x="795" y="243" text-anchor="middle">Moderator</text><text class="s" x="795" y="263" text-anchor="middle">Checks and polishes</text>
+<path class="ln" d="M440 248H488" marker-end="url(#ah)"/><path class="ln" d="M660 248H708" marker-end="url(#ah)"/>
+<path class="ln" d="M575 300V346" marker-end="url(#ah)"/><text class="l" x="587" y="328">LLM calls</text>
+<rect class="bxw" x="400" y="348" width="350" height="56" rx="6"/><text class="t" x="575" y="372" text-anchor="middle">Google Gemini 2.0 Flash</text><text class="s" x="575" y="391" text-anchor="middle">Google Generative AI SDK</text>
+<text class="s" x="20" y="196">Deployment</text><text class="s" x="20" y="218">Frontend and backend run as</text><text class="s" x="20" y="235">separate Docker containers on</text><text class="s" x="20" y="252">Hugging Face Spaces (port 7860).</text>
+</svg></div></div>
+
+<div class="block"><h4>How it’s built</h4>
+<p>A full-stack app: a Streamlit frontend, a FastAPI backend, and TiDB Cloud (serverless MySQL) to store user profiles, personas and chat history. Sign-in uses JWT tokens with Bcrypt password hashing. Frontend and backend are each packaged in Docker and hosted as separate Hugging Face Spaces.</p>
+<div class="pill-row"><span class="pill">Google Gemini 2.0 Flash</span><span class="pill">Multi-agent pipeline</span><span class="pill">Streamlit</span><span class="pill">FastAPI</span><span class="pill">TiDB Cloud</span><span class="pill">Docker</span><span class="pill">Hugging Face Spaces</span><span class="pill">JWT + Bcrypt</span></div></div>
+
+<div class="block"><h4>How success is measured</h4>
+<p>A persona that is fast, believable and affordable is a persona people come back to. I track success across three areas.</p>
+<div class="mgrid">
+<div class="mcard"><h5>Experience</h5><ul><li>Task success and user satisfaction</li><li>Engagement: session length and return rate</li><li>Retention over time</li><li>Response latency, the biggest experience blocker</li></ul><p>Each agent step adds time, so latency needs watching.</p></div>
+<div class="mcard"><h5>Quality</h5><ul><li>Persona consistency score, using evaluation prompts</li><li>Hallucination rate</li></ul><p>These two show whether the pipeline does the job it was built for.</p></div>
+<div class="mcard"><h5>Cost</h5><ul><li>Cost per interaction</li></ul><p>Gemini 2.0 Flash keeps each reply fast and cost-effective.</p></div>
+</div></div>
+
+<div class="block"><h4>Challenges along the way</h4>
+<div class="challenges">
+<div class="challenge"><h5>Response time</h5><p>Early versions were slow to reply. In a chat product, a slow reply breaks the flow of the conversation, so latency became a core metric I keep watching.</p><p><strong>Approach:</strong> the pipeline runs on Gemini 2.0 Flash, chosen for fast and cost-effective responses.</p></div>
+<div class="challenge"><h5>Hallucinations</h5><p>Chatbots can invent details, which breaks the illusion of a persona and the user’s trust.</p><p><strong>Approach:</strong> instead of relying on a single prompt, the architecture gives this its own step. The Moderator agent checks every reply, removes hallucinations and keeps it safe and consistent before the user sees it.</p></div>
+</div></div>
+
+<div class="block"><h4>What’s next</h4>
+<ul><li>Multi-agent collaboration between personas, and voice personas</li><li>A persona marketplace</li><li>Full sign-in with email or Google, plus free, pro and enterprise plans with usage limits</li><li>Premium features such as RAG, memory and voice mode, with Stripe or Razorpay payments</li><li>An admin dashboard with analytics on persona usage and chat statistics</li></ul></div>
+
+</div>
+</article>
+
+</div></section>
+</main>
+<footer class="wrap"><span>© <span id="year">2026</span> Deepa Chandavarada</span><a href="deepa_chandavarada_portfolio.html">← Back to home</a></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>document.querySelectorAll("[data-yt]").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";f.title="Persona AI Studio demo video";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;b.replaceWith(f);});});</script>
+</body>
+</html>
