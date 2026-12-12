@@ -22,6 +22,18 @@
 .hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;z-index:2}.hero-art .art-note{z-index:3;background:rgba(245,243,237,.88);padding:6px 12px;border-radius:99px}
 .hero-art{border-radius:10px;aspect-ratio:3/4;min-height:0}
 section{padding-top:30px}
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.work-card{display:block;background:var(--white);text-decoration:none;color:inherit;border-top:3px solid var(--sage2);transition:.2s}
+.work-card:hover{transform:translateY(-3px);color:inherit}
+.work-card:nth-child(2){border-color:#d6a9a1}
+.work-thumb{aspect-ratio:16/9;background:var(--sage);position:relative;overflow:hidden}
+.work-card:nth-child(2) .work-thumb{background:var(--pink)}
+.work-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.work-body{padding:20px 22px 24px}
+.work-body h3{font-size:1.15rem;letter-spacing:-.03em;margin:8px 0}
+.work-body p{font-size:.92rem;color:var(--muted);margin:0}
+.work-links{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;font-size:.9rem;font-weight:650}
+@media(max-width:760px){.work-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -39,6 +51,13 @@ section{padding-top:30px}
 <article class="focus"><h3>Data-informed decisions</h3><p>Research, data analysis, Matomo and Power BI to understand engagement, guide prioritisation and improve product outcomes.</p></article>
 <article class="focus"><h3>People & collaboration</h3><p>Cross-functional leadership, stakeholder communication, workshops, client enablement and alignment across distributed teams.</p></article>
 </div></div></section>
+<section id="work"><div class="wrap"><div class="section-head"><div class="section-no">Selected work</div><div><h2>Projects and writing.</h2><p class="intro-copy">A look at what I've built and written recently.</p></div></div>
+<div class="work-grid">
+<a class="work-card" href="projects.html"><div class="work-thumb"><img src="images/project1.jpg" alt="" onerror="this.remove()"></div><div class="work-body"><div class="kicker">Project</div><h3>Project title placeholder</h3><p>One-line summary of what it does and the tech used.</p></div></a>
+<a class="work-card" href="articles.html"><div class="work-thumb"><img src="images/article1.jpg" alt="" onerror="this.remove()"></div><div class="work-body"><div class="kicker">Article</div><h3>Article title placeholder</h3><p>One-line summary of what the article covers.</p></div></a>
+</div>
+<div class="work-links"><a href="projects.html">View all projects →</a><a href="articles.html">View all articles →</a></div>
+</div></section>
 <section id="contact" style="border:0;padding-bottom:50px"><div class="wrap"><div class="contact"><div><div class="kicker">Contact</div><h2>Good products start with a conversation.</h2><p>Open to collaboration, product discussions and new opportunities. Based in Bengaluru, India</p></div><div class="contact-links"><a class="btn primary" href="mailto:deepa.chandavar@gmail.com">Email me ↗</a><a href="https://www.linkedin.com/in/dchandavar/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a><a href="tel:+919886944629">+91 98869 44629</a></div></div></div></section>
 </main>
 <footer class="wrap"><span>© <span id="year">2026</span> Deepa Chandavarada</span><span>Designed with clarity, curiosity & care.</span><a href="#top">Back to top ↑</a></footer>
