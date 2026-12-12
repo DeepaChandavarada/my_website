@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ed">
+<meta name="description" content="Product requirements document for a Regulatory &amp; Compliance RAG assistant that gives compliance teams cited answers in seconds, with architecture, failure modes, evaluation, cost, rollout and a tested prototype.">
+<title>Regulatory &amp; Compliance RAG Assistant — Deepa Chandavarada</title>
+<style>
+:root{--paper:#f5f3ed;--ink:#20251f;--muted:#62675e;--line:#c9cec1;--sage:#dce7d6;--sage2:#a8bea0;--pink:#f0d9d5;--yellow:#f0e8bd;--white:#fffefa;--serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#536c4e}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.skip{position:absolute;left:-9999px;top:1rem;background:white;padding:.7rem;z-index:10}.skip:focus{left:1rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);gap:20px}.brand{font-weight:750;letter-spacing:-.04em;font-size:1.05rem;text-decoration:none}.nav{display:flex;gap:24px;flex-wrap:wrap;font-size:.88rem}.nav a{text-decoration:none;color:var(--muted)}.nav a[aria-current="page"]{color:var(--ink);font-weight:650}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:750;color:var(--muted)}
+section{padding:60px 0 82px}.section-head{display:grid;grid-template-columns:.35fr 1fr;gap:35px;margin-bottom:38px;align-items:start}.section-no{font-family:var(--serif);font-size:1.5rem;color:#798071;line-height:1;padding-top:.2rem}h2{font-size:clamp(calc(2.1rem - 2pt),calc(4.5vw - 2pt),calc(4rem - 2pt));line-height:1;letter-spacing:-.065em;font-weight:400;margin:0 0 18px}.intro-copy{font-size:1.12rem;max-width:760px;color:#454c42}
+.project{display:grid;grid-template-columns:.35fr 1fr;gap:35px;padding-top:34px;border-top:1px solid var(--line)}.project-meta{color:var(--muted);font-size:.88rem}.project-meta strong{display:block;color:var(--ink);font-size:1rem;margin-bottom:5px}
+.project h3{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.05em;line-height:1.05;margin:0 0 14px;font-weight:500}.lead{font-size:1.15rem;color:#41483e;max-width:720px;margin:0 0 22px}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:.88rem;font-weight:650;transition:.2s}.btn.primary{background:var(--ink);color:var(--white)}.btn:hover{transform:translateY(-2px)}
+.video{position:relative;aspect-ratio:16/9;background:var(--sage);margin:0 0 36px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.block{margin:0 0 34px}.block h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 12px;font-weight:750}.block p{margin:0 0 12px;color:#41483e;max-width:720px}
+.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.agent{padding:22px;background:var(--sage)}.agent:nth-child(2){background:var(--pink)}.agent:nth-child(3){background:var(--yellow)}.agent strong{display:block;font-size:1rem;margin-bottom:6px}.agent span{font-size:.9rem;color:#4e554b}
+.pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:.83rem;background:rgba(255,254,250,.45)}
+.challenges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.challenge{padding:22px;background:var(--white);border-top:3px solid var(--sage2)}.challenge:nth-child(2){border-color:#d6a9a1}.challenge:nth-child(3){border-color:#d6c879}.challenge h5{font-size:1rem;margin:0 0 8px;letter-spacing:-.02em}.challenge p{font-size:.9rem;color:var(--muted);margin:0 0 8px}
+ul{padding-left:1.15rem;margin:10px 0 0}li{padding:3px 0;color:#41483e}
+footer{padding:25px 0 38px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+@media(max-width:760px){.wrap{width:min(100% - 32px,600px)}.topbar{align-items:flex-start;flex-direction:column}.nav{gap:14px}.section-head,.project{grid-template-columns:1fr;gap:12px}section{padding:40px 0 58px}.agents,.challenges{grid-template-columns:1fr}}
+@media(max-width:390px){.nav{font-size:.82rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+.users{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.user{padding:20px;background:var(--white);border-top:3px solid var(--sage2)}.user:nth-child(2){border-color:#d6a9a1}.user:nth-child(3){border-color:#d6c879}.user strong{display:block;font-size:.98rem;margin-bottom:6px;letter-spacing:-.02em}.user span{font-size:.88rem;color:var(--muted)}
+.arch{overflow-x:auto;margin-top:16px;background:var(--white);padding:18px}.arch svg{display:block;width:100%;min-width:720px;height:auto}.arch .bx{fill:var(--sage);stroke:var(--ink);stroke-width:1.2}.arch .bx2{fill:var(--pink);stroke:var(--ink);stroke-width:1.2}.arch .bx3{fill:var(--yellow);stroke:var(--ink);stroke-width:1.2}.arch .bxw{fill:var(--white);stroke:var(--ink);stroke-width:1.2}.arch .grp{fill:none;stroke:var(--sage2);stroke-width:1.5;stroke-dasharray:6 5}.arch .ln{stroke:var(--ink);stroke-width:1.4;fill:none}.arch text{font-family:var(--sans);fill:var(--ink)}.arch .t{font-size:15px;font-weight:650}.arch .s{font-size:12px;fill:var(--muted)}.arch .l{font-size:12px;fill:var(--muted);font-style:italic}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.mcard{padding:22px;background:var(--sage)}.mcard:nth-child(2){background:var(--pink)}.mcard:nth-child(3){background:var(--yellow)}.mcard h5{font-size:1rem;margin:0 0 10px;letter-spacing:-.02em}.mcard ul{margin:0}.mcard li{font-size:.9rem;color:#41483e}.mcard p{font-size:.88rem;color:#4e554b;margin:10px 0 0}
+@media(max-width:760px){.users,.mgrid{grid-template-columns:1fr}}
+.crumb{margin:0 0 28px;font-size:.9rem;font-weight:650}.crumb a{text-decoration:none;color:var(--muted)}.crumb a:hover{color:var(--ink)}
+.challenges{grid-template-columns:repeat(2,1fr)!important}
+.video-thumb{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:var(--sage);display:block;overflow:hidden}.video-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}.video-thumb:hover img{transform:scale(1.03)}
+.video-thumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;padding-left:4px;transition:.2s}.video-thumb:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.video-label{position:absolute;left:16px;bottom:14px;background:rgba(245,243,237,.92);padding:6px 12px;border-radius:99px;font-size:.8rem;font-weight:650;font-family:var(--sans);color:var(--ink)}
+.video-thumb:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){.challenges{grid-template-columns:1fr!important}}
+.pdf-note{font-size:.9rem;color:var(--muted);margin:-14px 0 30px}
+.who{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}.who div{padding:22px;background:var(--sage)}.who div:nth-child(2){background:var(--pink)}.who strong{display:block;margin-bottom:6px}.who span{font-size:.9rem;color:#4e554b}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.cmp div{padding:22px;background:var(--white);border-top:3px solid var(--sage2)}.cmp div:nth-child(1){border-color:#d6a9a1}.cmp div:nth-child(3){border-color:#d6c879}.cmp strong{display:block;font-size:1rem;margin-bottom:4px}.cmp em{display:inline-block;font-style:normal;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750;color:var(--muted);margin-bottom:10px}.cmp span{display:block;font-size:.9rem;color:var(--muted)}
+.stories{list-style:none;padding:0;margin:16px 0 0}.stories li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.stories li:last-child{border-bottom:1px solid var(--line)}.stories b{font-family:var(--serif);font-weight:400;font-size:1.2rem;color:#798071}.stories strong{display:block;margin-bottom:2px}.stories span{font-size:.92rem;color:var(--muted)}
+figure.shot{margin:16px 0 0}figure.shot img{display:block;width:100%;height:auto}figure.shot figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.diagram{overflow-x:auto;background:var(--white);padding:14px;margin-top:16px}.diagram img{display:block;width:100%;min-width:680px;height:auto}
+.fix{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.decide{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}.decide div{padding:20px;background:var(--white);border-top:3px solid var(--sage2)}.decide strong{display:block;margin-bottom:6px}.decide span{font-size:.9rem;color:var(--muted)}
+.fail{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.fail div{padding:20px;background:var(--white);border-top:3px solid var(--sage2)}.fail div:nth-child(2n){border-color:#d6a9a1}.fail div:nth-child(3n){border-color:#d6c879}.fail strong{display:block;margin-bottom:8px}.fail p{font-size:.88rem;color:var(--muted);margin:0 0 6px}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.phases div{padding:22px;background:var(--sage)}.phases div:nth-child(2){background:var(--pink)}.phases div:nth-child(3){background:var(--yellow)}.phases strong{display:block;margin-bottom:6px}.phases span{font-size:.9rem;color:#4e554b}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.stat div{padding:22px;background:var(--white)}.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1;margin-bottom:8px}.stat span{font-size:.88rem;color:var(--muted)}
+@media(max-width:760px){.who,.cmp,.fix,.decide,.fail,.phases,.stat{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap topbar"><a class="brand" href="deepa_chandavarada_portfolio.html">DEEPA CHANDAVARADA</a><nav class="nav" aria-label="Main navigation"><a href="deepa_chandavarada_portfolio.html#about">About me</a><a href="deepa_chandavarada_portfolio.html#expertise">Expertise</a><a href="projects.html" aria-current="page">Projects</a><a href="articles.html">Articles</a><a href="Deepa_Chandavarada_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="deepa_chandavarada_portfolio.html#contact">Contact</a></nav></header>
+<main id="main">
+<section id="projects"><div class="wrap">
+<p class="crumb"><a href="projects.html">← All projects</a></p>
+
+<article class="project" id="rag-assistant">
+<div class="project-meta"><strong>Product case study</strong>Product requirements document · tested with a working prototype in Google AI Studio</div>
+<div>
+<div class="kicker">Project</div>
+<h3>Regulatory &amp; Compliance RAG Assistant</h3>
+<p class="lead">A chatbot that gives compliance teams cited answers from a central knowledge base in seconds instead of hours. I defined it end to end, from the problem and scope to evaluation, cost and rollout, then tested it with a prototype.</p>
+<div class="btn-row">
+<a class="btn primary" href="Regulatory_Compliance_RAG_Assistant_PRD.pdf" target="_blank" rel="noopener">Read the full PRD (PDF) ↗</a>
+<a class="btn" href="Regulatory_Compliance_RAG_Assistant_PRD.pdf" download>Download PDF ↓</a>
+</div>
+<p class="pdf-note">This page is the short version. The PRD has the full detail: user stories, failure modes, eval set and launch plan.</p>
+
+<div class="block"><h4>The problem</h4>
+<p>Compliance and regulatory analysts spend 2 to 4 hours on a single query, searching regulatory documents spread across shared drives, SharePoint and Confluence. Colleagues in product, engineering, QA, fraud and support ask them over Slack or Teams and wait for the answer.</p>
+<p>The manual process is slow, error-prone (the latest version is easy to miss) and frustrating, because the same questions come back again and again.</p></div>
+
+<div class="block"><h4>Who it’s for</h4>
+<div class="who">
+<div><strong>Primary: compliance and regulatory analysts and managers</strong><span>At fintech start-ups and enterprises of 5,000 to 10,000+ employees. They answer the questions and validate that product policies meet requirements.</span></div>
+<div><strong>Secondary: everyone who needs answers from them</strong><span>Product managers, business analysts, engineers, QA, fraud, customer support and success teams, who today depend on the compliance team for every clarification.</span></div>
+</div></div>
+
+<div class="block"><h4>Why RAG, and not prompting or fine-tuning</h4>
+<p>The answer has to come from the documents, with a citation, and stay current as regulations change.</p>
+<div class="cmp">
+<div><strong>Better prompting</strong><em>Too simple</em><span>Can’t reach a large, frequently updated set of documents, and gives no source citations.</span></div>
+<div><strong>RAG</strong><em>Right fit</em><span>Handles new and versioned documents without retraining, cites the source clause and supports permission-based access.</span></div>
+<div><strong>Fine-tuning</strong><em>Too heavy</em><span>Needs costly retraining for every amendment, can’t cite sources and may mix superseded rules with current ones.</span></div>
+</div></div>
+
+<div class="block"><h4>Scope, in priority order</h4>
+<ul class="stories">
+<li><b>P0</b><div><strong>Cited answers in seconds</strong><span>Analysts ask in plain language and get an answer with the document, version and clause, instead of searching for hours.</span></div></li>
+<li><b>P1</b><div><strong>Say “I don’t know”</strong><span>Out-of-scope questions get a clear refusal, because a confident wrong answer carries legal and financial risk.</span></div></li>
+<li><b>P2</b><div><strong>Self-serve answers for other teams</strong><span>Product managers get cited answers themselves. If no source exists, the compliance team is notified with the original query attached.</span></div></li>
+<li><b>P3</b><div><strong>Refuse restricted documents</strong><span>Audit reports and legal opinions stay limited to compliance, legal and senior risk officers, and refused requests are logged.</span></div></li>
+<li><b>P4</b><div><strong>Read-only by design</strong><span>The chatbot never edits, deletes or uploads documents. Only authorised admins change the knowledge base.</span></div></li>
+</ul>
+<p style="margin-top:14px">Rollout order: the first story launches as a pilot with a small group of analysts, the “I don’t know” check is built in parallel, and role-based access and automatic handoff follow later.</p></div>
+
+<div class="block"><h4>Architecture</h4>
+<p>Two phases: prepare the knowledge base before any query, then answer each question from it. Each user story maps to a step in the flow.</p>
+<div class="diagram"><img src="images/rag-architecture.png" alt="Architecture diagram. Phase 1: sources, ingest, chunk, embed, vector database. Phase 2: retrieve, re-rank, LLM, response with source. Admin-only upload, scope check and access filter are mapped to user stories."></div>
+<div class="decide">
+<div><strong>Chunking</strong><span>Split by section and clause with a small overlap. Every answer must cite the exact clause, and fixed-length splits could cut one in half.</span></div>
+<div><strong>Embeddings</strong><span>OpenAI text-embedding-3-small: cheap, handles legal English well and can be swapped if the pilot shows weak retrieval.</span></div>
+<div><strong>Language model</strong><span>A small, low-cost OpenAI model (GPT-5.6 Luna), because it only reads retrieved clauses and writes a cited answer. Complex queries can be upgraded later.</span></div>
+<div><strong>Permissions</strong><span>Every chunk is stored with an access level, and retrieval is filtered by the user’s role, so restricted content is never returned to the wrong person.</span></div>
+</div>
+<p style="margin-top:14px">For every query the platform logs the retrieved chunks with scores, the re-ranked order, the prompt, the model version, the cited answer and user feedback. That shows whether a bad answer came from retrieval, re-ranking or the model.</p></div>
+
+<div class="block"><h4>How it could fail, and what I’d do about it</h4>
+<div class="fail">
+<div><strong>Bad source data</strong><p>Outdated documents or OCR misreads.</p><p>Fix: flag low OCR confidence, spot-check before a document is marked ready, keep one versioned knowledge base.</p></div>
+<div><strong>Wrong chunking</strong><p>A clause is cut in half or merged with another.</p><p>Fix: split by clause, and test about 50 known questions before each release.</p></div>
+<div><strong>Retrieval misses</strong><p>The right clause exists but isn’t returned.</p><p>Fix: prefer current versions, tune chunk count and threshold, re-rank.</p></div>
+<div><strong>Hallucination anyway</strong><p>The model adds details that aren’t in the clause.</p><p>Fix: answer only from retrieved text, cite everything, say “I don’t know” when there is no source.</p></div>
+<div><strong>Stale knowledge</strong><p>A regulator amends a rule and the bot keeps the old one.</p><p>Fix: weekly checks, “last checked” dates, old versions marked as previous.</p></div>
+<div><strong>Misuse</strong><p>One-word queries, restricted requests, edit attempts.</p><p>Fix: ask for detail, refuse with a clear message, and check the user’s role.</p></div>
+</div></div>
+
+<div class="block"><h4>How success is measured</h4>
+<div class="mgrid" style="grid-template-columns:repeat(2,1fr)">
+<div class="mcard"><h5>Retrieval quality</h5><ul><li>Hit rate@5 (primary)</li></ul><p>If the right clause isn’t retrieved, nothing else can be right. Five, because three may miss the clause and ten adds noise that can mislead the model.</p></div>
+<div class="mcard"><h5>Answer quality</h5><ul><li>Hallucination rate with citation accuracy (primary)</li><li>Correct refusal rate (secondary)</li></ul><p>Every answer must point to the right document, version and clause.</p></div>
+<div class="mcard"><h5>Business impact</h5><ul><li>Queries deflected from the compliance team</li><li>Time per query (primary)</li></ul><p>The proof of value: seconds instead of the 2 to 4 hours it takes manually.</p></div>
+<div class="mcard"><h5>How it’s checked</h5><ul><li>Eval set replayed before every release</li><li>A second AI model grades answers against a rubric</li><li>A compliance analyst reviews samples and every failure</li></ul></div>
+</div></div>
+
+<div class="block"><h4>Cost</h4>
+<p>I built a per-query cost model from the model’s published prices. The usage numbers are assumptions to be replaced with real pilot data, and the figures cover model usage only.</p>
+<div class="stat">
+<div><b>~$0.001</b><span>per query (about 3,000 tokens in, 400 out)</span></div>
+<div><b>~$21</b><span>per month for 200 users and about 19,700 queries</span></div>
+<div><b>−18%</b><span>per query by caching the fixed instructions in every prompt</span></div>
+</div></div>
+
+<div class="block"><h4>Rollout</h4>
+<p>It lives as a chat widget on the existing compliance dashboard, so users find it next to the documents they already visit. Every answer ends with a source link that opens the clause, and thumbs up or down feeds bad answers back into the eval set. Each phase starts only when the previous one meets its go metric.</p>
+<div class="phases">
+<div><strong>Internal alpha</strong><span>Hit rate@5 of 90% or higher, with zero uncited answers.</span></div>
+<div><strong>Closed beta</strong><span>Analysts use real queries in an A/B test against the manual process. Seconds instead of hours, hallucination rate under 2%.</span></div>
+<div><strong>General availability</strong><span>Zero restricted-content leaks in testing and a correct refusal rate of 95% or higher.</span></div>
+</div></div>
+
+<div class="block"><h4>Prototype test: what I found</h4>
+<p>I turned the spec into a build brief and tested it in Google AI Studio with five short sample documents. It matched the spec on the happy path, refusals and escalation.</p>
+<figure class="shot"><img src="images/rag-happy-path.png" alt="Prototype answering an AML threshold question with a citation to the internal AML policy" loading="lazy"><figcaption>Happy path: a cited answer in the format the spec asked for.</figcaption></figure>
+<p style="margin-top:22px"><strong>The important finding.</strong> Asked about a Gold card, which isn’t in any document, the prototype answered with the Platinum card’s details. It was a confident wrong answer, which is exactly the risk the PRD is built to prevent.</p>
+<div class="fix">
+<figure class="shot"><img src="images/rag-gold-before.png" alt="Prototype answering a Gold card question with Platinum card details" loading="lazy"><figcaption>Before: wrong answer.</figcaption></figure>
+<figure class="shot"><img src="images/rag-gold-after.png" alt="Prototype replying that no relevant source was found and offering to email the compliance analyst" loading="lazy"><figcaption>After: “no relevant source found” and a handoff to compliance.</figcaption></figure>
+</div>
+<p style="margin-top:16px">The fix was a must-do rule in the system prompt for items the documents don’t cover, plus a request to the app builder to apply the same exact-item check in retrieval. The builder had also added interface features that weren’t in the brief, so I asked it to remove them.</p></div>
+
+</div>
+</article>
+
+</div></section>
+</main>
+<footer class="wrap"><span>© <span id="year">2026</span> Deepa Chandavarada</span><a href="deepa_chandavarada_portfolio.html">← Back to home</a></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
