@@ -20,9 +20,14 @@ html[data-theme="dark"] .hero-art:after{border-color:rgba(236,235,228,.2)}
 /* the RAG architecture image is a light PNG: keep it on a light panel */
 html[data-theme="dark"] .diagram{background:#fffefa}
 
-/* ===== Toggle button (added to the nav by theme.js) ===== */
-.theme-toggle{align-self:center;display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;
-  background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
-.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+/* ===== Sliding on/off switch (added to the nav by theme.js) ===== */
+.theme-toggle{position:relative;flex:none;align-self:center;width:52px;height:28px;padding:0;
+  border:1px solid var(--line);border-radius:99px;background:var(--sage);cursor:pointer;
+  transition:background .25s,border-color .25s}
+.theme-toggle:hover{border-color:var(--ink)}
 .theme-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.theme-toggle .knob{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;
+  background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;
+  transition:transform .25s}
+.theme-toggle[aria-checked="true"] .knob{transform:translateX(24px)}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.theme-toggle .knob{transition:none}}
