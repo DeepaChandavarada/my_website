@@ -40,13 +40,19 @@ h2{font-size:clamp(1.8rem,3.4vw,2.75rem);line-height:1.15;letter-spacing:-.02em}
 .brand{letter-spacing:-.02em}
 
 /* ===== Sticky top bar (stays visible while scrolling) ===== */
-html{scroll-padding-top:100px}
+html{scroll-padding-top:74px}
 .topbar{position:sticky;top:0;z-index:50;background:var(--paper);
   box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
 @media(max-width:760px){
-  html{scroll-padding-top:100px}
+  html{scroll-padding-top:74px}
   .topbar{padding:10px 0;gap:6px}
   .nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
   .nav a{white-space:nowrap}
 }
+
+/* ===== Section jumps and first screen ===== */
+/* First screen: push the FinTech & Banking bar to the bottom so "About me" starts below the fold */
+.hero{min-height:calc(100vh - 130px);min-height:calc(100svh - 130px)}
+/* Contact: just tall enough that a jump to it shows only blank space under the top bar, never half a section */
+#contact{display:flex;align-items:center;min-height:calc(100vh - 240px);min-height:calc(100svh - 240px)}
