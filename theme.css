@@ -1,0 +1,28 @@
+/* ===== Light / dark mode (shared by all pages) ===== */
+html{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark;
+  --paper:#151913;--ink:#ecebe4;--muted:#a2a89a;--line:#333a31;
+  --sage:#243127;--sage2:#5f7d5c;--pink:#38292a;--yellow:#383520;--white:#1d221b}
+
+/* body text that used fixed greys */
+html[data-theme="dark"] :is(.lede,.lead,.intro-copy,.job p,li,.edu p,.contact p,.block p,
+  .metric span,.agent span,.who span,.phases span,.mcard li,.mcard p){color:#c3c8b9}
+html[data-theme="dark"] :is(.section-no,.stories b){color:#8c9482}
+html[data-theme="dark"] a:hover{color:#a8bea0}
+
+/* translucent surfaces and decorative lines */
+html[data-theme="dark"] .pill{background:rgba(255,255,255,.05)}
+html[data-theme="dark"] .hero-art .art-note,
+html[data-theme="dark"] .video-label{background:rgba(21,25,19,.9)}
+html[data-theme="dark"] .hero-art:before,
+html[data-theme="dark"] .hero-art:after{border-color:rgba(236,235,228,.2)}
+
+/* the RAG architecture image is a light PNG: keep it on a light panel */
+html[data-theme="dark"] .diagram{background:#fffefa}
+
+/* ===== Toggle button (added to the nav by theme.js) ===== */
+.theme-toggle{align-self:center;display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;
+  background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
