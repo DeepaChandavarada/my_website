@@ -42,3 +42,78 @@
     });
   });
 })();
+/* ===== Click-to-enlarge images (lightbox) =====
+   Works on: images inside .diagram, images inside figure.shot, and any <img class="zoomable"> */
+(function () {
+  var SELECTOR = ".diagram img, figure.shot img, img.zoomable";
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>';
+  var CLOSE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var overlay = null, lastFocus = null;
+
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "lb"; overlay.hidden = true;
+    overlay.setAttribute("role", "dialog"); overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Image preview");
+    overlay.innerHTML =
+      '<button type="button" class="lb-close" aria-label="Close image">' + CLOSE + '</button>' +
+      '<div class="lb-stage"><img class="lb-img" alt=""></div>' +
+      '<p class="lb-cap"></p><p class="lb-hint">Click the image to zoom in or out · Esc to close</p>';
+    document.body.appendChild(overlay);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay || e.target.classList.contains("lb-stage")) close();
+    });
+    overlay.querySelector(".lb-close").addEventListener("click", close);
+    overlay.querySelector(".lb-img").addEventListener("click", function () {
+      overlay.classList.toggle("lb-full");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (overlay.hidden) return;
+      if (e.key === "Escape") close();
+      if (e.key === "Tab") { e.preventDefault(); overlay.querySelector(".lb-close").focus(); }
+    });
+  }
+
+  function open(img, trigger) {
+    if (!overlay) build();
+    lastFocus = trigger;
+    var big = overlay.querySelector(".lb-img");
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt || "";
+    var fig = img.closest("figure"), cap = fig && fig.querySelector("figcaption");
+    var text = cap ? cap.textContent : (img.alt && img.alt.length <= 100 ? img.alt : "");
+    overlay.querySelector(".lb-cap").textContent = text;
+    overlay.classList.remove("lb-full");
+    overlay.hidden = false;
+    document.documentElement.classList.add("lb-open");
+    overlay.querySelector(".lb-close").focus();
+  }
+
+  function close() {
+    overlay.hidden = true;
+    document.documentElement.classList.remove("lb-open");
+    overlay.querySelector(".lb-img").removeAttribute("src");
+    if (lastFocus) lastFocus.focus();
+  }
+
+  function init() {
+    var imgs = document.querySelectorAll(SELECTOR);
+    for (var i = 0; i < imgs.length; i++) {
+      (function (img) {
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "zoom-btn";
+        btn.setAttribute("aria-label", "Enlarge image" + (img.alt ? ": " + img.alt : ""));
+        img.parentNode.insertBefore(btn, img);
+        btn.appendChild(img);
+        var badge = document.createElement("span");
+        badge.className = "zoom-badge"; badge.setAttribute("aria-hidden", "true");
+        badge.innerHTML = ICON + '<span class="zb-click">Click to enlarge</span><span class="zb-tap">Tap to enlarge</span>';
+        btn.appendChild(badge);
+        btn.addEventListener("click", function () { open(img, btn); });
+      })(imgs[i]);
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
