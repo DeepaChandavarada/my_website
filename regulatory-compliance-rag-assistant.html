@@ -98,7 +98,7 @@ figure.shot{margin:16px 0 0}figure.shot img{display:block;width:100%;height:auto
 
 <div class="block"><h4>Architecture</h4>
 <p>Two phases: prepare the knowledge base before any query, then answer each question from it. Each user story maps to a step in the flow.</p>
-<div class="diagram"><img src="images/rag-architecture.png" alt="Architecture diagram. Phase 1: sources, ingest, chunk, embed, vector database. Phase 2: retrieve, re-rank, LLM, response with source. Admin-only upload, scope check and access filter are mapped to user stories."></div>
+<div class="diagram"><img src="rag-architecture.png" alt="Architecture diagram. Phase 1: sources, ingest, chunk, embed, vector database. Phase 2: retrieve, re-rank, LLM, response with source. Admin-only upload, scope check and access filter are mapped to user stories."></div>
 <div class="decide">
 <div><strong>Chunking</strong><span>Split by section and clause with a small overlap. Every answer must cite the exact clause, and fixed-length splits could cut one in half.</span></div>
 <div><strong>Embeddings</strong><span>OpenAI text-embedding-3-small: cheap, handles legal English well and can be swapped if the pilot shows weak retrieval.</span></div>
