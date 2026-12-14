@@ -143,11 +143,11 @@ figure.shot{margin:16px 0 0}figure.shot img{display:block;width:100%;height:auto
 
 <div class="block"><h4>Prototype test: what I found</h4>
 <p>I turned the spec into a build brief and tested it in Google AI Studio with five short sample documents. It matched the spec on the happy path, refusals and escalation.</p>
-<figure class="shot"><img src="images/rag-happy-path.png" alt="Prototype answering an AML threshold question with a citation to the internal AML policy" loading="lazy"><figcaption>Happy path: a cited answer in the format the spec asked for.</figcaption></figure>
+<figure class="shot"><img src="rag-happy-path.png" alt="Prototype answering an AML threshold question with a citation to the internal AML policy" loading="lazy"><figcaption>Happy path: a cited answer in the format the spec asked for.</figcaption></figure>
 <p style="margin-top:22px"><strong>The important finding.</strong> Asked about a Gold card, which isn’t in any document, the prototype answered with the Platinum card’s details. It was a confident wrong answer, which is exactly the risk the PRD is built to prevent.</p>
 <div class="fix">
-<figure class="shot"><img src="images/rag-gold-before.png" alt="Prototype answering a Gold card question with Platinum card details" loading="lazy"><figcaption>Before: wrong answer.</figcaption></figure>
-<figure class="shot"><img src="images/rag-gold-after.png" alt="Prototype replying that no relevant source was found and offering to email the compliance analyst" loading="lazy"><figcaption>After: “no relevant source found” and a handoff to compliance.</figcaption></figure>
+<figure class="shot"><img src="rag-gold-before.png" alt="Prototype answering a Gold card question with Platinum card details" loading="lazy"><figcaption>Before: wrong answer.</figcaption></figure>
+<figure class="shot"><img src="rag-gold-after.png" alt="Prototype replying that no relevant source was found and offering to email the compliance analyst" loading="lazy"><figcaption>After: “no relevant source found” and a handoff to compliance.</figcaption></figure>
 </div>
 <p style="margin-top:16px">The fix was a must-do rule in the system prompt for items the documents don’t cover, plus a request to the app builder to apply the same exact-item check in retrieval. The builder had also added interface features that weren’t in the brief, so I asked it to remove them.</p></div>
 
